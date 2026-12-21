@@ -1,0 +1,51 @@
+{
+  "pages": [
+    {
+      "path": "pages/chat/chat",
+      "style": { "navigationBarTitleText": "AI 智能问答" }
+    },
+    {
+      "path": "pages/login/login",
+      "style": { "navigationBarTitleText": "登录" }
+    },
+    {
+      "path": "pages/tickets/tickets",
+      "style": { "navigationBarTitleText": "我的工单" }
+    },
+    {
+      "path": "pages/tickets/detail",
+      "style": { "navigationBarTitleText": "工单详情" }
+    },
+    {
+      "path": "pages/kb/kb",
+      "style": { "navigationBarTitleText": "知识库目录" }
+    },
+    {
+      "path": "pages/history/history",
+      "style": { "navigationBarTitleText": "历史会话" }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": { "navigationBarTitleText": "个人中心" }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "智库助手",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F4F6F9"
+  },
+  "tabBar": {
+    "color": "#64748B",
+    "selectedColor": "#2563EB",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/chat/chat", "text": "问答" },
+      { "pagePath": "pages/tickets/tickets", "text": "工单" },
+      { "pagePath": "pages/kb/kb", "text": "知识库" },
+      { "pagePath": "pages/history/history", "text": "历史" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  }
+}

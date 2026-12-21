@@ -1,0 +1,41 @@
+server:
+  port: 8080
+  compression:
+    enabled: false
+
+spring:
+  application:
+    name: api-gateway
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  cloud:
+    gateway:
+      httpclient:
+        connect-timeout: 5000
+        response-timeout: 120s
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            exposedHeaders:
+              - X-Trace-Id
+            allowCredentials: false
+            maxAge: 3600
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_FIRST
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:kb-agent-platform-dev-secret-key-please-change-in-prod-2026}
+    expire-minutes: ${JWT_EXPIRE_MINUTES:720}
+  rate-limit:
+    per-minute: ${RATE_LIMIT_PER_MINUTE:240}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

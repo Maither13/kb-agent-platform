@@ -1,0 +1,25 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: biz-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+app:
+  internal-token: ${INTERNAL_TOKEN:kb-internal-dev-token-change-in-prod}
+  upload-dir: ${UPLOAD_DIR:./data/uploads}
+  services:
+    ai-agent-url: ${AI_AGENT_URL:http://127.0.0.1:8083}
+    system-url: ${SYSTEM_URL:http://127.0.0.1:8081}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

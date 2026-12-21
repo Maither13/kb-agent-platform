@@ -1,0 +1,40 @@
+server:
+  port: 8083
+  compression:
+    enabled: false
+
+spring:
+  application:
+    name: ai-agent-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  mvc:
+    async:
+      request-timeout: 120000
+
+app:
+  internal-token: ${INTERNAL_TOKEN:kb-internal-dev-token-change-in-prod}
+  services:
+    system-url: ${SYSTEM_URL:http://127.0.0.1:8081}
+    biz-url: ${BIZ_URL:http://127.0.0.1:8082}
+  ai:
+    default-provider: ${AI_DEFAULT_PROVIDER:mock}
+    rag:
+      top-k: ${RAG_TOP_K:5}
+      score-threshold: ${RAG_SCORE_THRESHOLD:0.65}
+      local-score-threshold: ${RAG_LOCAL_SCORE_THRESHOLD:0.28}
+    agent:
+      max-steps: ${AGENT_MAX_STEPS:5}
+      tool-timeout-seconds: ${AGENT_TOOL_TIMEOUT_SECONDS:10}
+      repeat-limit: 2
+    vector-store:
+      type: ${VECTOR_STORE_TYPE:embedded}
+      qdrant-url: ${QDRANT_URL:http://127.0.0.1:6333}
+      qdrant-collection: ${QDRANT_COLLECTION:kb_chunks}
+      qdrant-api-key: ${QDRANT_API_KEY:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

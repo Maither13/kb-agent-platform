@@ -1,0 +1,18 @@
+# Build outputs
+target/
+dist/
+unpackage/
+node_modules/
+*.log
+
+# Local runtime data & secrets
+.env
+data/
+uploads/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

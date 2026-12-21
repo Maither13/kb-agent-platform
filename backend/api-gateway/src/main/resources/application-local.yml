@@ -1,0 +1,32 @@
+spring:
+  cloud:
+    discovery:
+      enabled: false
+    nacos:
+      discovery:
+        enabled: false
+    gateway:
+      routes:
+        - id: system-service
+          uri: http://127.0.0.1:8081
+          predicates:
+            - Path=/api/system/**
+        - id: biz-service
+          uri: http://127.0.0.1:8082
+          predicates:
+            - Path=/api/biz/**
+        - id: ai-agent-stream
+          uri: http://127.0.0.1:8083
+          predicates:
+            - Path=/api/ai/chat/stream
+          metadata:
+            response-timeout: 120000
+            connect-timeout: 5000
+        - id: ai-agent-service
+          uri: http://127.0.0.1:8083
+          predicates:
+            - Path=/api/ai/**
+        - id: stats-service
+          uri: http://127.0.0.1:8084
+          predicates:
+            - Path=/api/stats/**

@@ -1,0 +1,35 @@
+spring:
+  cloud:
+    discovery:
+      enabled: true
+    nacos:
+      discovery:
+        enabled: true
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+    gateway:
+      routes:
+        - id: system-service
+          uri: lb://system-service
+          predicates:
+            - Path=/api/system/**
+        - id: biz-service
+          uri: lb://biz-service
+          predicates:
+            - Path=/api/biz/**
+        - id: ai-agent-stream
+          uri: lb://ai-agent-service
+          predicates:
+            - Path=/api/ai/chat/stream
+          metadata:
+            response-timeout: 120000
+            connect-timeout: 5000
+        - id: ai-agent-service
+          uri: lb://ai-agent-service
+          predicates:
+            - Path=/api/ai/**
+        - id: stats-service
+          uri: lb://stats-service
+          predicates:
+            - Path=/api/stats/**
