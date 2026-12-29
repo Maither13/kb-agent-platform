@@ -1,6 +1,6 @@
 # 企业/团队知识库多端微服务与 AI Agent 平台 (`kb-agent-platform`)
 
-基于 **Spring Cloud Alibaba + Vue 3 + uni-app（预留 HarmonyOS）** 的企业级智能知识库与工单协作平台。
+基于 **Spring Cloud Alibaba + Vue 3 + uni-app + HarmonyOS 原生（ArkTS / ArkUI）** 的企业级智能知识库与工单协作平台。
 
 ## 目录结构
 
@@ -15,7 +15,8 @@ kb-agent-platform/
 │   ├── stats-service/        # 8084: 运营 KPI、RAG 命中率/拒答 Top10、Tool 稳定性分析
 │   └── sql/                  # MySQL 8.0 建表脚本 schema.sql 与种子数据 seed.sql
 ├── admin-web/                # Vue 3 + TypeScript + Vite + Element Plus + ECharts 管理后台
-├── mobile-app/               # uni-app (Vue 3 + TypeScript) 多端用户端（H5/小程序/预留鸿蒙）
+├── mobile-app/               # uni-app (Vue 3 + TypeScript) 多端用户端（H5/小程序）
+├── harmony-app/              # HarmonyOS 原生客户端（ArkTS / ArkUI / Stage 模型 / SSE）
 ├── scripts/                  # 本地一键启停脚本 (start-local.ps1 / stop-local.ps1)
 ├── docs/                     # 启动指南、API/SSE 契约与 Postman 集合
 ├── docker-compose.yml        # 可选 Docker 中间件编排
@@ -45,4 +46,10 @@ npm run dev
 powershell -ExecutionPolicy Bypass -File .\scripts\stop-local.ps1
 ```
 
-更多模式（对接本机 **MySQL 8.0**、**Nacos 2.2.2**、**Redis**、**Ollama**、远程 **OpenAI/DashScope** API 及 **uni-app / 鸿蒙**）请查阅 [LOCAL_START_GUIDE.md](docs/LOCAL_START_GUIDE.md)。
+## 原生 HarmonyOS 客户端 (`harmony-app/`)
+
+使用 **DevEco Studio** 打开 `harmony-app/`（建议复制到纯英文路径如 `D:\HarmonyOS\Projects\KbAgentHarmony` 以避免中文路径编译问题）：
+- 核心能力：`@kit.NetworkKit` 封装 REST + `requestInStream()` SSE 流式解析、`@kit.ArkData` `Preferences` 持久化登录、`KeyboardAvoidMode.RESIZE` 键盘避让、`Refresh` 下拉刷新、`@Observed/@ObjectLink` 流式局部刷新与浮空胶囊发送栏。
+- 联调本机后端时，可在登录页「配置后端网关地址」或「我的」页面填写电脑局域网 IP（如 `http://192.168.x.x:8080`），无需重新编译；离线预览器可点击「离线演示预览」。
+
+更多模式（对接本机 **MySQL 8.0**、**Nacos 2.2.2**、**Redis**、**Ollama**、远程 **OpenAI/DashScope** API 及 **uni-app**）请查阅 [LOCAL_START_GUIDE.md](docs/LOCAL_START_GUIDE.md)。
